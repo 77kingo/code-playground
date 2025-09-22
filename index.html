@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CodePlay — In-browser HTML/CSS/JS Playground</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>CodePlay</h1>
+    <div class="toolbar">
+      <button id="run-btn">Run</button>
+      <button id="save-btn">Save Snippet</button>
+      <select id="saved-select"><option value="">— Load saved —</option></select>
+      <button id="delete-btn" title="Delete selected snippet">Delete</button>
+      <button id="export-html">Export HTML</button>
+      <button id="share-btn">Copy Share URL</button>
+      <label class="autosave"><input type="checkbox" id="autosave"> Autosave</label>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="editor-pane">
+      <nav class="tabs">
+        <button class="tab active" data-lang="html">HTML</button>
+        <button class="tab" data-lang="css">CSS</button>
+        <button class="tab" data-lang="js">JS</button>
+      </nav>
+      <div class="editors">
+        <textarea id="editor-html" class="editor" spellcheck="false"><!-- HTML here -->
+&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+    &lt;title&gt;Preview&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello from CodePlay&lt;/h1&gt;
+    &lt;button onclick=&quot;console.log('Clicked')&quot;&gt;Click me&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+        <textarea id="editor-css" class="editor" spellcheck="false">/* CSS here */
+body { font-family: Inter, system-ui, -apple-system; background: #fff; color: #111; padding: 24px; }
+h1 { color: #2b6cb0; }</textarea>
+
+        <textarea id="editor-js" class="editor" spellcheck="false">// JS here
+console.log('Preview ready');</textarea>
+      </div>
+    </section>
+
+    <section class="preview-pane">
+      <div class="preview-toolbar">
+        <label>Sandbox: <code>iframe sandbox="allow-scripts"</code></label>
+        <label>Show Console <input type="checkbox" id="show-console" checked></label>
+      </div>
+      <div class="preview-wrapper">
+        <iframe id="preview" sandbox="allow-scripts" title="Live preview"></iframe>
+      </div>
+      <div id="console" class="console" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Static, client-side playground. Snippets saved to <code>localStorage</code>.</small>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
